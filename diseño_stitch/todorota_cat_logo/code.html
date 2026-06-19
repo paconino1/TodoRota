@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Catálogo de Productos - TodoRota</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#dae2fd", "secondary": "#006c49", "surface-tint": "#565e74",
+                        "secondary-fixed": "#6ffbbe", "surface-variant": "#d3e4fe", "primary-container": "#131b2e",
+                        "primary": "#000000", "on-error": "#ffffff", "on-primary-fixed": "#131b2e",
+                        "inverse-surface": "#213145", "on-secondary-container": "#00714d", "tertiary-fixed": "#fcdeb5",
+                        "on-tertiary-fixed-variant": "#574425", "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#6cf8bb", "error": "#ba1a1a", "surface": "#f8f9ff",
+                        "surface-dim": "#cbdbf5", "error-container": "#ffdad6", "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#7c839b", "on-background": "#0b1c30", "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-container": "#98805d", "on-secondary": "#ffffff", "inverse-on-surface": "#eaf1ff",
+                        "outline": "#76777d", "tertiary-fixed-dim": "#dec29a", "tertiary": "#000000",
+                        "on-secondary-fixed": "#002113", "surface-container-highest": "#d3e4fe",
+                        "surface-container": "#e5eeff", "surface-bright": "#f8f9ff", "inverse-primary": "#bec6e0",
+                        "surface-container-high": "#dce9ff", "tertiary-container": "#271901",
+                        "on-tertiary-fixed": "#271901", "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed-dim": "#4edea3", "on-primary": "#ffffff", "outline-variant": "#c6c6cd",
+                        "on-surface": "#0b1c30", "on-surface-variant": "#45464d", "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#005236", "background": "#f8f9ff", "on-tertiary": "#ffffff"
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                    spacing: { "base": "4px", "xl": "2rem", "container-max": "1280px", "xs": "0.25rem", "sm": "0.5rem", "lg": "1.5rem", "md": "1rem", "gutter": "1rem", "2xl": "3rem" },
+                    fontFamily: {
+                        "headline-sm": ["Inter"], "display-lg": ["Inter"], "body-lg": ["Inter"],
+                        "headline-md": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"],
+                        "body-md": ["Inter"], "display-lg-mobile": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .filter-chip {
+            transition: all 0.2s ease;
+        }
+        .filter-chip.active {
+            background-color: var(--color-primary, #000000);
+            color: var(--color-on-primary, #ffffff);
+            border-color: var(--color-primary, #000000);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<header class="bg-surface dark:bg-on-background fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center h-16 px-4 md:px-lg max-w-container-max mx-auto text-primary dark:text-primary-fixed">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">
+                TodoRota
+            </div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary pb-1" href="#">Explorar</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Ofertas</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Ayuda</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button aria-label="Search" class="p-sm text-on-surface-variant hover:text-secondary transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+<button aria-label="Cart" class="p-sm text-primary hover:text-secondary transition-colors duration-200 relative scale-95 duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+<span class="absolute top-1 right-1 bg-secondary text-on-secondary font-label-sm text-[10px] w-4 h-4 rounded-full flex items-center justify-center">3</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow mt-24 mb-2xl w-full max-w-container-max mx-auto px-4 md:px-lg flex flex-col md:flex-row gap-lg">
+<aside class="hidden md:block w-64 flex-shrink-0 border-r border-outline-variant pr-md">
+<div class="sticky top-24">
+<h2 class="font-headline-sm text-headline-sm mb-lg border-b border-outline-variant pb-sm">Filtros</h2>
+<div class="mb-xl">
+<h3 class="font-label-md text-label-md mb-sm text-on-surface-variant uppercase tracking-wider">Rango de Precio</h3>
+<div class="space-y-sm">
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="rounded border-outline-variant text-primary focus:ring-primary focus:ring-opacity-10 w-4 h-4" type="checkbox"/>
+<span class="text-body-md text-on-surface">Menos de $50</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="rounded border-outline-variant text-primary focus:ring-primary focus:ring-opacity-10 w-4 h-4" type="checkbox"/>
+<span class="text-body-md text-on-surface">$50 - $150</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="rounded border-outline-variant text-primary focus:ring-primary focus:ring-opacity-10 w-4 h-4" type="checkbox"/>
+<span class="text-body-md text-on-surface">$150 - $500</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="rounded border-outline-variant text-primary focus:ring-primary focus:ring-opacity-10 w-4 h-4" type="checkbox"/>
+<span class="text-body-md text-on-surface">Más de $500</span>
+</label>
+</div>
+</div>
+<div class="mb-xl">
+<h3 class="font-label-md text-label-md mb-sm text-on-surface-variant uppercase tracking-wider">Disponibilidad</h3>
+<div class="space-y-sm">
+<label class="flex items-center gap-sm cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary focus:ring-opacity-10 w-4 h-4" type="checkbox"/>
+<span class="text-body-md text-on-surface">En stock</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="rounded border-outline-variant text-primary focus:ring-primary focus:ring-opacity-10 w-4 h-4" type="checkbox"/>
+<span class="text-body-md text-on-surface">Preventa</span>
+</label>
+</div>
+</div>
+<button class="w-full py-sm border border-outline-variant bg-surface-container-lowest text-primary font-label-md text-label-md rounded hover:bg-surface-container-low transition-colors duration-200">
+                    Limpiar Filtros
+                </button>
+</div>
+</aside>
+<section class="flex-grow">
+<div class="mb-lg">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-md text-primary">Catálogo de Productos</h1>
+<div class="flex flex-wrap gap-sm">
+<button class="filter-chip active px-4 py-2 rounded-full border border-outline-variant font-label-sm text-label-sm">Todos</button>
+<button class="filter-chip px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container-low">Electrodomésticos</button>
+<button class="filter-chip px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container-low">Ropa</button>
+<button class="filter-chip px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container-low">Perfumería</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-md md:gap-lg">
+<article class="bg-surface-container-lowest border border-outline-variant rounded group hover:shadow-lg transition-shadow duration-300 flex flex-col overflow-hidden relative">
+<div class="absolute top-2 left-2 z-10 bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded">Electrodomésticos</div>
+<div class="aspect-square bg-surface-container-low w-full relative overflow-hidden flex items-center justify-center p-md">
+<img class="object-contain w-full h-full mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A pristine, highly detailed e-commerce product shot of a modern, sleek professional kitchen blender. The blender features a brushed stainless steel base and a heavy-duty clear glass pitcher. It is isolated entirely against a pure, bright white background. The lighting is high-key studio lighting, creating a flawless, institutional minimalism aesthetic with sharp, crisp edges and very subtle drop shadows. The overall tone is modern, efficient, and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2zIvetHBhaUGSMdrrnfLoMQKVSGYRgCeZTH1eb_3bz_TRTboRCvIJmIDgTJA1WBoQPJ4xTHHXsq1zAlZaIM02_EniaD6KLLLwBnGK6JBuSvc0p0zeG2OXpaf123CZM-TS_VfyA7Ww8HXtrLdCbogzFfDjZWYzWXg_OohFLwsUt1o0cftn9LKl1JQVIhQBbAOyIKxDhtciOGl8Kaiv-UwLXhDMD0jFv8DuWIjLK-ICGeoBMP_GGEThS4uzAVbUtzS0zp8LkOdhJX0"/>
+</div>
+<div class="p-md flex flex-col flex-grow justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs line-clamp-2">Licuadora Profesional V-200</h3>
+<p class="font-body-sm text-on-surface-variant mb-md">Motor de alta potencia, jarra de vidrio.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-sm border-t border-surface-container-highest">
+<span class="font-headline-md text-headline-md text-primary">$129.99</span>
+<button aria-label="Añadir al carrito" class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded group hover:shadow-lg transition-shadow duration-300 flex flex-col overflow-hidden relative">
+<div class="absolute top-2 left-2 z-10 bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded">Ropa</div>
+<div class="aspect-square bg-surface-container-low w-full relative overflow-hidden flex items-center justify-center p-md">
+<img class="object-contain w-full h-full mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A high-quality e-commerce style photograph of a premium black leather motorcycle jacket. The jacket is presented perfectly flat-laid or on an invisible mannequin against a bright, sterile slate-50 background. The lighting is meticulously balanced to highlight the rich texture of the leather and the metallic hardware without harsh glare. The visual aesthetic strictly follows modern corporate minimalism, prioritizing clarity, crisp outlines, and an absence of distracting context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYHk7rmqO6BP7TrFj_U8aghCSK5286yC-9CqCqucadT15AcvwAdTWtDnPUUcn3j9zhURJeCwjk2oab0Zu1stQMYNaqGDxxcPxStefkvviZhPfMsQMWm7ZqTxyZ2-MJsALBa1dtuPU7tvGWXjbPFGWypkEfu5tSJcxMx853f9p7yOX2hwcvinm_V7h89QyU00gu8zOmaPJiwP5uxTZNwCbNTjKk8LgTvspy52huJ_7MFLCRvGeI9-b7h62sVp4hrbEpRUKw5ykBb_A"/>
+</div>
+<div class="p-md flex flex-col flex-grow justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs line-clamp-2">Chaqueta de Cuero Clásica</h3>
+<p class="font-body-sm text-on-surface-variant mb-md">Cuero genuino, ajuste entallado.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-sm border-t border-surface-container-highest">
+<span class="font-headline-md text-headline-md text-primary">$245.00</span>
+<button aria-label="Añadir al carrito" class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded group hover:shadow-lg transition-shadow duration-300 flex flex-col overflow-hidden relative">
+<div class="absolute top-2 left-2 z-10 bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded">Perfumería</div>
+<div class="aspect-square bg-surface-container-low w-full relative overflow-hidden flex items-center justify-center p-md">
+<img class="object-contain w-full h-full mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A luxurious, minimalist product photograph of a modern perfume bottle. The bottle is geometric, made of heavy, clear crystal glass with a matte silver cap, filled with a pale golden liquid. It sits on a pristine, reflective white surface against a light slate-gray background. Studio lighting creates subtle, elegant caustics and highlights the bottle's sharp edges. The image embodies a modern, high-end commercial aesthetic with immaculate whitespace and clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgB84rvvsei-CrQTUl9y0pWcRwXLy0CAImfaCvveUU9YeEm9h8z6BVGLPXTze-2yhJyuFg5IibdGL4r4_h3kL4F6lVm5Ht5L-dDZUFR9EgihpKQ_D8863UNEDU_sP57MpX0HquAFljtX0PRweeugyvJthXFrBEmnsmeJm9IpVxjOCjYaUWGKJWKfcubgdOM7XdBe5YkJ_W2M0iL8won6wRcKXBGtohjkyiuHENFCHBESvaJnQ8u8Xaj8hdw9Z3wax0bcmRZDQQvXg"/>
+</div>
+<div class="p-md flex flex-col flex-grow justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs line-clamp-2">L'Aura Eau de Parfum Floral</h3>
+<p class="font-body-sm text-on-surface-variant mb-md">Notas de jazmín y rosa blanca, 100ml.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-sm border-t border-surface-container-highest">
+<span class="font-headline-md text-headline-md text-primary">$85.50</span>
+<button aria-label="Añadir al carrito" class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded group hover:shadow-lg transition-shadow duration-300 flex flex-col overflow-hidden relative">
+<div class="absolute top-2 left-2 z-10 bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded">Electrodomésticos</div>
+<div class="aspect-square bg-surface-container-low w-full relative overflow-hidden flex items-center justify-center p-md">
+<img class="object-contain w-full h-full mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A sleek, compact espresso machine photographed in a stark, modern corporate minimalist style. The machine has a matte black body with brushed steel accents. It is perfectly centered on a pure white background with soft, diffused studio lighting eliminating harsh shadows. The image emphasizes the product's clean lines, functional design, and premium build quality, typical of high-end, trustworthy e-commerce platforms." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSKSbU0cOW1QcfvK8C-r1MJuYIXumC3TWdaybheZcysWr5scxOQXwr0H8NYdTUPyBRF6YPGOI1zBlAKTGS8AWnYOxRZKqolxE5RBS8xaFsBivp4EweFfbF3eXsx7Fpe2NlipGT-SVGpKEqnAAB62BcCHiRtNw9GY8DAQWPZGoE8D3FPQ0QPZ__6XtuX6MJhQM4Eh5rqA4vU4ft1Eg-2ahrKzwiGUOaIjMy2dbzcOjaU-otToqYtWpsRcZLivUhv_1NTRLbo1GVzvA"/>
+</div>
+<div class="p-md flex flex-col flex-grow justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs line-clamp-2">Cafetera Exprés Barista</h3>
+<p class="font-body-sm text-on-surface-variant mb-md">15 bares de presión, vaporizador de leche.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-sm border-t border-surface-container-highest">
+<span class="font-headline-md text-headline-md text-primary">$189.00</span>
+<button aria-label="Añadir al carrito" class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded group hover:shadow-lg transition-shadow duration-300 flex flex-col overflow-hidden relative">
+<div class="absolute top-2 left-2 z-10 bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded">Ropa</div>
+<div class="aspect-square bg-surface-container-low w-full relative overflow-hidden flex items-center justify-center p-md">
+<img class="object-contain w-full h-full mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A clean, highly detailed product image of a pair of minimalist white sneakers. The shoes feature subtle slate-grey detailing and a clean, structured silhouette. They are arranged dynamically but cleanly against a bright, uniform white background. The lighting is soft and even, typical of premium institutional retail design, emphasizing the crisp white texture and pristine condition of the footwear without any distracting shadows or environmental context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv3ZuB4UmSX5UsbdZDCdpCP-6Agm0j6I1rET13irJZKHDKBF8uV4jt0S-BmtIjBAmcSD-7tzUU01Ct9Anz0amgTNo_T6TgN01YQga0ctkYErc10_n1bTlh2GH8M1FHaOBof3bEakjKNuGpvj89bFuMOur_YgQT24o5c0ZtwGeNaOsofOnZIS--dpWPQaIQQL1kwQigschT1xgRBFL5dXJ_XXaik5qHu_OYz-aGUVdRjTx8Gf96731RwFKgXu1RwtF1XWnb76mud6U"/>
+</div>
+<div class="p-md flex flex-col flex-grow justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs line-clamp-2">Zapatillas Urbanas Blancas</h3>
+<p class="font-body-sm text-on-surface-variant mb-md">Diseño minimalista, suela de goma.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-sm border-t border-surface-container-highest">
+<span class="font-headline-md text-headline-md text-primary">$75.00</span>
+<button aria-label="Añadir al carrito" class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded group hover:shadow-lg transition-shadow duration-300 flex flex-col overflow-hidden relative">
+<div class="absolute top-2 left-2 z-10 bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded">Perfumería</div>
+<div class="aspect-square bg-surface-container-low w-full relative overflow-hidden flex items-center justify-center p-md">
+<img class="object-contain w-full h-full mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist men's cologne bottle isolated on a pure white background. The bottle is a heavy, rectangular dark amber glass block with a minimalist matte black cylindrical cap. The lighting is sharp and clinical, reflecting off the precise edges of the glass to create a sense of premium quality and modern commercial efficiency. The aesthetic is strictly clean, rejecting unnecessary adornment to focus purely on the product's form." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB86ruuxQnuITVX98ZARqG6dit7u4NehtEr8LAiW6So1FheRRC_BkFB-pJ6PcOgu3o6QHDRpV9smGT_lp7basZd-qqjWZdgJ2sieg53ftmHQLri4PUZMqtaEqJJlMSE1az1my2HDsazLLsgFxrg1VfGX0lGDGY9DvZ70FuubiXZjLS5U8yoNUgHNXQySh1Pe80yv8v5DTxsuYME0pTLRSlQH-rY8sBy6tYKzo1EYq8HKR0Al2bfy39tfcQInBmFlU1W01ApAZtXavg"/>
+</div>
+<div class="p-md flex flex-col flex-grow justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs line-clamp-2">Onyx Colonia Amaderada</h3>
+<p class="font-body-sm text-on-surface-variant mb-md">Notas de sándalo y cedro intenso, 50ml.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-sm border-t border-surface-container-highest">
+<span class="font-headline-md text-headline-md text-primary">$60.00</span>
+<button aria-label="Añadir al carrito" class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded group hover:shadow-lg transition-shadow duration-300 flex flex-col overflow-hidden relative">
+<div class="absolute top-2 left-2 z-10 bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded">Electrodomésticos</div>
+<div class="aspect-square bg-surface-container-low w-full relative overflow-hidden flex items-center justify-center p-md">
+<img class="object-contain w-full h-full mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A modern, digital toaster finished in matte stainless steel with an integrated LED display, photographed on a brilliant white background. The shot is exceptionally clear and structured, utilizing a modern corporate minimal style. The lighting highlights the brushed texture of the metal and the glowing numbers of the display without casting harsh shadows. The image conveys reliability, technological advancement, and a clean domestic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW0m_G68Lh8aFtimbtXxuw61SES-tbTuyT3-NXjjK0m8Pchs82WBmOu_WzJN3losEaeR3ax8jYfUUqgol_BL_qwvRHxMD0KBgjBc6HlWFLBFT8tUGY2FDHKPTV3fegUl_Bm_hMamIOTL9PG0BW7-LivuKlmfHivPmaElaNqHo-6M-gZcIkLnaTdbooQPz_jDzJ7S-UZhK9cm682-FnXxrb5Skwe4Ey4XpSQpy4NroTkLfutMPjoe3VDNEevgou39eeygVdLyK8ITc"/>
+</div>
+<div class="p-md flex flex-col flex-grow justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs line-clamp-2">Tostadora Digital T-Max</h3>
+<p class="font-body-sm text-on-surface-variant mb-md">Ranuras anchas, 6 niveles de tostado.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-sm border-t border-surface-container-highest">
+<span class="font-headline-md text-headline-md text-primary">$45.99</span>
+<button aria-label="Añadir al carrito" class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded group hover:shadow-lg transition-shadow duration-300 flex flex-col overflow-hidden relative">
+<div class="absolute top-2 left-2 z-10 bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded">Ropa</div>
+<div class="aspect-square bg-surface-container-low w-full relative overflow-hidden flex items-center justify-center p-md">
+<img class="object-contain w-full h-full mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A meticulously folded premium cotton t-shirt in a deep navy blue hue, presented against a perfectly bright, crisp white background. The image is an archetype of high-end e-commerce product photography, employing soft, diffuse overhead lighting to emphasize the fabric's soft texture and precise seams while eliminating background shadows. The minimalist presentation underscores the garment's quality and the brand's institutional neatness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA5boa-MWs1RtRE2zAWzHXFmCIssi8sIcTIkwDBFJ12wt21RlVeJ5z65yFN0DB84G-hVgfeStaRrXgKjN8ttJwf2bF8kPTKYPO-QB3ATZjA_-oOFir004D9hezzPF9TxUIiYlctexiDlF4vap4Px-ZV6MAt_vRSy1N4pJWCDAqnp36ajwzh5OD5Da6n_f6tDF1enM_ssIXdQ4NxarYu2QYgTiIK73hkIShdXhkxkMiUeZ8kCL6InbMjfvMRxK-7UXo6tcFTpmAat0"/>
+</div>
+<div class="p-md flex flex-col flex-grow justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs line-clamp-2">Camiseta Básica Premium</h3>
+<p class="font-body-sm text-on-surface-variant mb-md">100% algodón orgánico, cuello redondo.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-sm border-t border-surface-container-highest">
+<span class="font-headline-md text-headline-md text-primary">$25.00</span>
+<button aria-label="Añadir al carrito" class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<div class="mt-xl flex justify-center">
+<button class="px-xl py-sm bg-primary text-on-primary font-label-md text-label-md rounded hover:bg-opacity-90 transition-opacity shadow-sm">
+                    Cargar más productos
+                </button>
+</div>
+</section>
+</main>
+<footer class="bg-surface-container-low dark:bg-primary-container border-t border-outline-variant w-full rounded-none">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg px-4 md:px-lg py-xl max-w-container-max mx-auto">
+<div class="flex flex-col gap-sm">
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed mb-sm">TodoRota</span>
+<p class="font-body-md text-body-md text-on-surface dark:text-on-primary-container">
+                    Tu puente confiable entre vendedores locales y compradores. Eficiencia y seguridad en cada transacción.
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant mt-auto pt-md">
+                    © 2024 TodoRota. All rights reserved.
+                </p>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed mb-sm">Categorías</h4>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-all" href="#">Appliances</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-all" href="#">Clothing</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-all" href="#">Perfume</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed mb-sm">Empresa</h4>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-all" href="#">About Us</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-all" href="#">Contact</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed mb-sm">Legal</h4>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-all" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-all" href="#">Shipping Info</a>
+</div>
+</div>
+</footer>
+<script>
+        document.querySelectorAll('.filter-chip').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.filter-chip').forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('bg-surface-container-lowest', 'text-on-surface');
+                });
+                button.classList.add('active');
+                button.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+            });
+        });
+    </script>
+</body></html>

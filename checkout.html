@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | TodoRota</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- TopNavBar -->
+    <header class="header">
+        <nav class="container header-nav">
+            <div class="text-headline-md text-primary">
+                <a href="index.html">TodoRota</a>
+            </div>
+            <div class="text-label-md text-on-surface-variant">Pago Seguro</div>
+        </nav>
+    </header>
+
+    <main class="py-2xl">
+        <div class="container grid grid-cols-1 md-grid-cols-2 gap-xl">
+            <!-- Formulario de Envío y Pago -->
+            <div>
+                <h1 class="text-display-lg text-on-surface mb-lg">Finalizar Compra</h1>
+                
+                <form id="checkout-form" class="card p-md" novalidate>
+                    <h2 class="text-headline-sm mb-md border-b pb-sm border-outline-variant">Datos de Envío</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="fullname">Nombre completo</label>
+                        <input type="text" id="fullname" name="fullname" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Teléfono (WhatsApp)</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="address">Dirección completa</label>
+                        <input type="text" id="address" name="address" class="form-input" required>
+                    </div>
+                    
+                    <h2 class="text-headline-sm mb-md mt-lg border-b pb-sm border-outline-variant">Método de Pago</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="payment">Selecciona cómo pagar</label>
+                        <select id="payment" name="payment" class="form-select" required>
+                            <option value="bizum">Bizum (Pago manual post-pedido)</option>
+                            <option value="cod">Contrareembolso (Pago al recibir)</option>
+                        </select>
+                    </div>
+
+                    <p class="text-label-sm text-on-surface-variant mb-md mt-md">
+                        * Al confirmar el pedido, un agente se pondrá en contacto contigo por WhatsApp para confirmar los detalles.
+                    </p>
+
+                    <button type="submit" class="btn-primary w-full py-md text-body-lg">Confirmar Pedido</button>
+                </form>
+            </div>
+
+            <!-- Resumen del Pedido -->
+            <div>
+                <div class="card p-md" style="position: sticky; top: 8.4rem;">
+                    <h2 class="text-headline-sm mb-md border-b pb-sm border-outline-variant">Resumen del Pedido</h2>
+                    
+                    <div id="checkout-items" class="mb-lg">
+                        <!-- JS injects cart items here -->
+                    </div>
+                    
+                    <div class="border-t pt-md flex justify-between items-center text-headline-md font-bold">
+                        <span>Total</span>
+                        <span id="checkout-total">$0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Simple -->
+    <footer class="bg-surface-container-low border-t mt-lg py-md text-center">
+        <div class="container text-label-sm text-on-surface-variant">
+            © 2024 TodoRota. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <script>
+        // Inline script for checkout logic to keep things clean, or reuse main.js functions
+        const cart = JSON.parse(localStorage.getItem('todorota_cart')) || [];
+        const itemsContainer = document.getElementById('checkout-items');
+        const totalEl = document.getElementById('checkout-total');
+        const form = document.getElementById('checkout-form');
+
+        function renderCheckoutCart() {
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p class="text-body-md">No hay productos en tu carrito.</p>';
+                form.querySelector('button').disabled = true;
+                return;
+            }
+
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                const div = document.createElement('div');
+                div.className = 'flex justify-between items-center mb-sm text-body-md';
+                div.innerHTML = `
+                    <span class="text-on-surface-variant">${item.quantity}x ${item.title}</span>
+                    <span class="font-medium">$${item.price * item.quantity}</span>
+                `;
+                itemsContainer.appendChild(div);
+            });
+            
+            totalEl.textContent = `$${total}`;
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('hiding');
+                setTimeout(() => container.removeChild(toast), 300);
+            }, 3000);
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // Regla: Gestión estricta de eventos (preventDefault)
+            
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            if (!data.fullname || !data.phone || !data.address) {
+                showToast("Por favor, rellena todos los campos.");
+                return;
+            }
+
+            if (cart.length === 0) {
+                showToast("El carrito está vacío.");
+                return;
+            }
+
+            // Aquí se enviaría a Supabase en assets/js/supabase.js
+            console.log("Pedido simulado:", { customer: data, items: cart });
+            
+            showToast("¡Pedido realizado con éxito!");
+            
+            // Vaciar carrito tras el pedido exitoso
+            localStorage.removeItem('todorota_cart');
+            
+            // Redirigir a inicio después de mostrar el Toast
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        });
+
+        document.addEventListener('DOMContentLoaded', renderCheckoutCart);
+    </script>
+</body>
+</html>

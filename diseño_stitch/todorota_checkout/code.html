@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Finalizar Compra - TodoRota</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#dae2fd",
+                        "secondary": "#006c49",
+                        "surface-tint": "#565e74",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-variant": "#d3e4fe",
+                        "primary-container": "#131b2e",
+                        "primary": "#000000",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "inverse-surface": "#213145",
+                        "on-secondary-container": "#00714d",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#6cf8bb",
+                        "error": "#ba1a1a",
+                        "surface": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#7c839b",
+                        "on-background": "#0b1c30",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-container": "#98805d",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "outline": "#76777d",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "tertiary": "#000000",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-container": "#e5eeff",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-container": "#271901",
+                        "on-tertiary-fixed": "#271901",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "on-surface": "#0b1c30",
+                        "on-surface-variant": "#45464d",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#005236",
+                        "background": "#f8f9ff",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xl": "2rem",
+                        "container-max": "1280px",
+                        "xs": "0.25rem",
+                        "sm": "0.5rem",
+                        "lg": "1.5rem",
+                        "md": "1rem",
+                        "gutter": "1rem",
+                        "2xl": "3rem"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar Component -->
+<header class="bg-surface dark:bg-on-background fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center h-16 px-4 md:px-lg max-w-container-max mx-auto">
+<!-- Brand Logo -->
+<a class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed" href="#">TodoRota</a>
+<!-- Trailing Icons -->
+<div class="flex items-center gap-4">
+<button aria-label="shopping_cart" class="text-primary dark:text-primary-fixed hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 active:scale-95 duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content: Checkout Single Column -->
+<main class="flex-grow pt-24 pb-2xl px-4 md:px-lg w-full max-w-[800px] mx-auto">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-xl">Finalizar Compra</h1>
+<div class="flex flex-col gap-xl">
+<!-- Section 1: Order Summary -->
+<section class="bg-surface border border-outline-variant rounded-lg p-md md:p-lg flex flex-col gap-md">
+<h2 class="font-headline-sm text-headline-sm text-primary border-b border-outline-variant pb-sm">Resumen del Pedido</h2>
+<!-- Product List -->
+<div class="flex flex-col gap-4 py-sm border-b border-outline-variant">
+<!-- Item 1 -->
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded border border-outline-variant overflow-hidden flex-shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="A high-quality, professional e-commerce product shot of a sleek, modern household appliance against a pure white background. The lighting is bright, even, and studio-quality, creating a crisp and minimalist aesthetic typical of high-end online retail. The object is perfectly centered, exhibiting clean lines and a premium finish. There are no harsh shadows, only a subtle, soft ground reflection to anchor the item. The overall mood is clean, reliable, and corporate, fitting perfectly within a sophisticated digital storefront." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYLkQS-fqdrGC4YBMVY5prdtIn4oXDiOr1XO11DkbclzBKqlSwW890vtJAQacZnA7TzxmF8BTwS4Y3qal88hFsLiWRzywqVe_tkLUrCICnpzQybEmebI1cEnbMoTTXIzj4bHPIQmeDj2zHtjNHSuBAFMSPffu0LxbSWk33XeyXH75YorDz-LtwRcP97J14grp6ZsvIvpRABRPOy8EFmYr7PmryD7cqOYxIyqhJ68zeI70DsSXgb0SEXpO65JQqtFgng525W-NsVho"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface line-clamp-2">Aspiradora Robot Inteligente</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Cant: 1</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-primary whitespace-nowrap">
+                            299,00 €
+                        </div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded border border-outline-variant overflow-hidden flex-shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="A premium e-commerce product photograph featuring a sophisticated bottle of designer perfume isolated on a pristine white background. The studio lighting highlights the translucent glass and metallic accents, creating a luxurious and clean aesthetic. The composition is strictly minimalist, focusing entirely on the elegant shape and branding of the bottle without any distracting props or busy backgrounds. The image projects a sense of high-end quality, trust, and modern commercial efficiency suitable for a top-tier retail platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNAc71xKXG91R7N0ixiDFLT-yrYlpyGS7RqxFEXNOhSjRefPg5MRiLYnnsPtCMwzSEcl95E8A5VhdbXaKCMkK1LgSv0iPgsgOCIWR9WYpVesBMMWEkIHp6QcbZwJTQxz8mMcPwikeONwtuqNKBXQ_MJj6tOSckZcciKXCE193UdlyNpCT__gY8caOZ01nBRzzZypmlmBkSd-ASybS2VB7WcNqpouRHazTgZyX-1-RxYagFHVdQgvbTwMsZ4jWxm1PJcqhSrq6B9Sk"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface line-clamp-2">Perfume Floral Eau de Parfum 100ml</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Cant: 2</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-primary whitespace-nowrap">
+                            150,00 €
+                        </div>
+</div>
+</div>
+<!-- Totals -->
+<div class="flex flex-col gap-2 pt-2">
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface-variant">
+<span>Subtotal</span>
+<span>449,00 €</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface-variant">
+<span>Envío</span>
+<span>Gratis</span>
+</div>
+<div class="flex justify-between items-center font-headline-md text-headline-md text-primary pt-2 mt-2 border-t border-outline-variant">
+<span>Total</span>
+<span>449,00 €</span>
+</div>
+</div>
+</section>
+<!-- Section 2: Shipping Form -->
+<section class="bg-surface border border-outline-variant rounded-lg p-md md:p-lg flex flex-col gap-md">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-2">Datos de Envío</h2>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Full Name -->
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="fullName">Nombre y Apellidos</label>
+<input class="w-full border border-outline-variant rounded bg-surface p-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all" id="fullName" placeholder="Ej. Juan Pérez" type="text"/>
+</div>
+<!-- Address -->
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="address">Dirección Completa</label>
+<input class="w-full border border-outline-variant rounded bg-surface p-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all" id="address" placeholder="Calle, número, piso..." type="text"/>
+</div>
+<!-- City -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="city">Ciudad</label>
+<input class="w-full border border-outline-variant rounded bg-surface p-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all" id="city" placeholder="Ej. Madrid" type="text"/>
+</div>
+<!-- Postal Code -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="zip">Código Postal</label>
+<input class="w-full border border-outline-variant rounded bg-surface p-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all" id="zip" placeholder="Ej. 28001" type="text"/>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="email">Correo Electrónico</label>
+<input class="w-full border border-outline-variant rounded bg-surface p-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all" id="email" placeholder="tu@email.com" type="email"/>
+</div>
+<!-- Phone -->
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="phone">Teléfono</label>
+<input class="w-full border border-outline-variant rounded bg-surface p-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all" id="phone" placeholder="Ej. 600 000 000" type="tel"/>
+</div>
+</form>
+</section>
+<!-- Section 3: Payment Method -->
+<section class="bg-surface border border-outline-variant rounded-lg p-md md:p-lg flex flex-col gap-md">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary">payments</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Método de Pago</h2>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-md flex flex-col gap-sm">
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 rounded-full border-4 border-secondary bg-surface flex-shrink-0"></div>
+<span class="font-label-md text-label-md text-on-surface">Pago Manual (Bizum / Contrareembolso)</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant ml-6">
+                        Para garantizar un servicio seguro y personalizado, los pagos se coordinan de forma manual. Una vez confirme su pedido, un asesor de TodoRota se pondrá en contacto con usted vía WhatsApp o llamada para proporcionarle el número de Bizum o confirmar los detalles del envío a contrareembolso.
+                    </p>
+</div>
+</section>
+<!-- Section 4: Action -->
+<section class="flex flex-col gap-md mt-4">
+<button class="w-full bg-secondary text-on-secondary font-headline-sm text-headline-sm py-4 px-6 rounded-lg hover:bg-secondary/90 transition-colors shadow-sm flex justify-center items-center gap-2 group" type="button">
+                    Confirmar Pedido
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<!-- Trust Badges -->
+<div class="flex justify-center items-center gap-lg mt-4 opacity-70">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 20px;">lock</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Compra Segura</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 20px;">support_agent</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Soporte 24/7</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 20px;">local_shipping</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Envío Rápido</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer Component -->
+<footer class="w-full rounded-none bg-surface-container-low dark:bg-primary-container border-t border-outline-variant mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg px-4 md:px-lg py-xl max-w-container-max mx-auto">
+<div class="flex flex-col gap-4 md:col-span-1">
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">TodoRota</span>
+<p class="font-body-md text-body-md text-on-surface dark:text-on-primary-container opacity-80">
+                    © 2024 TodoRota. All rights reserved.
+                </p>
+</div>
+<div class="flex flex-col gap-2 md:col-span-3">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Enlaces</h3>
+<nav class="flex flex-wrap gap-x-6 gap-y-2">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">Appliances</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">Clothing</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">Perfume</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">About Us</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">Contact</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">Shipping Info</a>
+</nav>
+</div>
+</div>
+</footer>
+</body></html>

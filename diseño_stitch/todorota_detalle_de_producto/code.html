@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalle del Producto | TodoRota</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#dae2fd",
+                        "secondary": "#006c49",
+                        "surface-tint": "#565e74",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-variant": "#d3e4fe",
+                        "primary-container": "#131b2e",
+                        "primary": "#000000",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "inverse-surface": "#213145",
+                        "on-secondary-container": "#00714d",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#6cf8bb",
+                        "error": "#ba1a1a",
+                        "surface": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#7c839b",
+                        "on-background": "#0b1c30",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-container": "#98805d",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "outline": "#76777d",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "tertiary": "#000000",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-container": "#e5eeff",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-container": "#271901",
+                        "on-tertiary-fixed": "#271901",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "on-surface": "#0b1c30",
+                        "on-surface-variant": "#45464d",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#005236",
+                        "background": "#f8f9ff",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xl": "2rem",
+                        "container-max": "1280px",
+                        "xs": "0.25rem",
+                        "sm": "0.5rem",
+                        "lg": "1.5rem",
+                        "md": "1rem",
+                        "gutter": "1rem",
+                        "2xl": "3rem"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<!-- Schema.org/Product data -->
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": "Perfume Elegancia Clásica",
+      "image": [
+        "placeholder"
+       ],
+      "description": "Una fragancia sofisticada con notas de salida cítricas, corazón floral y fondo amaderado.",
+      "sku": "PRD-PERF-001",
+      "brand": {
+        "@type": "Brand",
+        "name": "TodoRota"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://todorota.example.com/perfume-elegancia",
+        "priceCurrency": "USD",
+        "price": "125.00",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+    </script>
+</head>
+<body class="bg-surface text-on-surface antialiased pt-16">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-on-background fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center h-16 px-4 md:px-lg max-w-container-max mx-auto">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">TodoRota</div>
+<div class="hidden md:flex gap-lg">
+<!-- Navigation items would go here in a full implementation -->
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors duration-200">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Product Section -->
+<main class="max-w-container-max mx-auto px-4 md:px-lg py-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2xl">
+<!-- Gallery -->
+<div class="flex flex-col gap-md">
+<div class="w-full aspect-square bg-surface-container-low rounded-xl border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A large, beautifully lit product shot of a sleek, modern perfume bottle resting on a pristine white marble surface. The lighting is soft and high-key, creating elegant reflections on the glass bottle. The background is a minimalist, slightly blurred bright space. The overall aesthetic is clean, premium, and sophisticated, perfectly aligned with a high-end commercial e-commerce site." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpc5khTEmi-9PXaN5d-5rJBYey9Z2tbBav62rGrmgDiawmLzPMVXs639k_J79oLNeqLS5G2DzuOL53-9xhgD73BizptqviOuWi3MNAElRJGQDaN7Jl-SUVKjD4BKRa1u6_ZkfsfTS3-SsJ68QQA7rYPzY-9HnMocNAdZvVcGq_VoVhdsN7kkIiycVK5Ho93180OktdkntbAmFkmCy7QuZ52VfrAiO2SltTDpF8PpU-JSL9vnfx_qaK8TuqXaFNTFupYZYtssZOEb0"/>
+</div>
+<div class="grid grid-cols-4 gap-sm">
+<div class="aspect-square bg-surface-container-low rounded-lg border border-primary overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Thumbnail image showing a close-up of the perfume bottle's elegant silver cap and spray mechanism. High-key lighting, clean white background, sharp focus. Premium e-commerce style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWGdPOOY-QlZfPdI2DEeAy9ZiskGXqgHFzvxZil7xqFbH6Vzi2FAKxhZZb_-Qv42yws82r83HsewT_UXWU6XE71FQodboj6EEGNMfwT-Pluhew24SmlEzQGbSOcg15gjPADk9cux5OLkZtenPCzHavjjfOIPxVmjwlM6p0cH0UM9NDKWYBXmvo1v9oR3GID0lZIB_1P96ixkS1trObGnCS8RKgbxFIGPP0wAjWKrtrxG8PUSL3C7K-zi3tALFSk0FVMxpCthM5nxs"/>
+</div>
+<div class="aspect-square bg-surface-container-low rounded-lg border border-outline-variant overflow-hidden cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Thumbnail image showing the perfume bottle from a slightly lower angle, emphasizing its elegant shape against a soft white background. High-key lighting, premium e-commerce style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvqLMBIuPHY_VK1pXSS4eB3LlOU32pOvw-wEpmz1EHKAjk4U_DThL1n5WH4A--y5ewOn64q5j-Oazbxpe66VjTr0KWs9vQw8rBkqnwlm4w6JRAePb4PymPPHRf6Vmen8F3ZBsQLh0Ire1xImmvES4-v51mnE0r1WJBU_yf1tukRtvGMz8w2WTtJwgwsTxQ-Gp5NkXFiJU0jsOyF9Uue49J1LupVxp-DAkagJRLEhT4-mE3R5EU16C4k0t3utGKBH1EyrS8NLO5xgs"/>
+</div>
+<div class="aspect-square bg-surface-container-low rounded-lg border border-outline-variant overflow-hidden cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Thumbnail image showing the exquisite packaging box of the perfume, white with delicate silver embossing, resting next to the bottle. High-key lighting, minimal clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRFnlIy5V1JhJeZnCcvo8ehjcU4vE4N5xZm0mXp9a5kU3TdQJlIIA6vOT_WCzyTWHgggeffmfOnWhznyb37QWyDtJNAr9utQMNct_6hHt1QEFx9FBxRtN8glqQ1Szq4XmbV8LSvEvF-VV3reVHczzaZSzyMZTs8kZDM8RtXNh-M5V_WW2MDu5gCClZyCxvumYPvwtP3RwzPhfHLkNx5SoAdORGOuC1ycp0gmxk3egdfz525hGL6FOBXTMOWQ6i8dq5kI-uUPyk0gM"/>
+</div>
+<div class="aspect-square bg-surface-container-low rounded-lg border border-outline-variant overflow-hidden cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Thumbnail image showing a lifestyle shot of the perfume bottle surrounded by subtle hints of its ingredients, like soft white petals, on a clean bright surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA705XTzMIgxDQAfETs4Lwfa5LF42RVWUeIzu0oAaEwf8RfAl2rk_V-rv0qP40_NTDVshjwaJpCLMkf_0INRd04fY35aoscXxm0rnkvz62oSxfV0LHrkntN208Qyh9dbRX5aL7C8X3OXY4NYs7MFlQYwJMn9om4tAF0lZk6lW6gKAEygfYH8kckclVHrIoJVJqIEuFIxVJ78suxFog59cnh9iJmfN4O0SSuNbhXd4cJFa8xnVYDXY5hm59CaSV8WuuerEnK5qyMu7Y"/>
+</div>
+</div>
+</div>
+<!-- Product Info -->
+<div class="flex flex-col">
+<div class="mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Perfume</span>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mt-2 mb-1">Elegancia Clásica</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">SKU: PRD-PERF-001</p>
+</div>
+<div class="mb-6">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">$125.00</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                    Una fragancia sofisticada diseñada para el día a día. Combina notas frescas de salida con un corazón floral duradero, todo sobre una base cálida y sutilmente amaderada. Perfecta para quienes buscan una firma olfativa distintiva y elegante.
+                </p>
+<div class="flex items-center gap-2 mb-8">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-secondary font-medium">En stock - Listo para enviar</span>
+</div>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-4 mb-xl pb-xl border-b border-outline-variant">
+<div class="flex items-center border border-outline-variant rounded-lg bg-surface h-[48px] w-[120px]">
+<button class="px-3 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">remove</span></button>
+<input aria-label="Cantidad" class="w-full text-center border-none bg-transparent font-body-md text-body-md focus:ring-0 p-0" type="text" value="1"/>
+<button class="px-3 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">add</span></button>
+</div>
+<button class="flex-1 bg-[#10b981] text-white h-[48px] rounded-lg font-label-md text-label-md font-bold flex items-center justify-center gap-2 hover:bg-[#059669] transition-colors shadow-sm">
+<span class="material-symbols-outlined">shopping_cart</span>
+                        Añadir al Carrito
+                    </button>
+</div>
+<!-- Details Tabs -->
+<div>
+<div class="flex gap-6 border-b border-outline-variant mb-4">
+<button class="font-label-md text-label-md font-bold text-primary border-b-2 border-primary pb-2">Descripción</button>
+<button class="font-label-md text-label-md font-medium text-on-surface-variant hover:text-primary pb-2">Especificaciones</button>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant">
+<p class="mb-4">Elegancia Clásica es más que un perfume; es una declaración de estilo. Creado con ingredientes de la más alta calidad, su formulación asegura una fijación duradera sin ser abrumadora.</p>
+<ul class="list-disc pl-5 space-y-2">
+<li>Notas de salida: Bergamota, Limón siciliano.</li>
+<li>Notas de corazón: Jazmín, Rosa blanca.</li>
+<li>Notas de fondo: Cedro, Almizcle blanco.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Related Products -->
+<section class="max-w-container-max mx-auto px-4 md:px-lg py-xl bg-surface-container-low rounded-xl mb-xl">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-md">Productos Relacionados</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-lg">
+<!-- Card 1 -->
+<div class="bg-surface border border-outline-variant rounded-lg p-md hover:shadow-[0_4px_12px_rgba(15,23,42,0.05)] transition-shadow">
+<div class="aspect-square bg-surface-container-low rounded-md mb-4 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist product shot of a sleek, dark amber glass perfume bottle against a clean white background. High-key lighting highlights the elegant label. Clean, modern, premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrLYNzaXdNQ-3_WpUjHDykEkKBlVm49DKE91JT3OPSMMTdYqnvYqsu1Oinit7slfliHonxokRgQ_eUldoSg3cHZ6-1IOSsSTYFme_RGuQUCT9hd3vn11EYFmViKbyLDb4tkJQpRgVsXwSQwj7LhiqNS1Q6Ll_vYjsNytdJQD9pQwn1nuNbez2mNnYRj1qn10r3u9yOTAylBcuZ0xDdXTZ_q22chBFQZ_csl7NHaF8ME0vhWXTDelOB7W8aQQoblRHD9TEeUyrwlx4"/>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">Perfume</div>
+<h3 class="font-body-md text-body-md font-medium text-on-surface mb-2">Nocturno Intenso</h3>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">$140.00</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface border border-outline-variant rounded-lg p-md hover:shadow-[0_4px_12px_rgba(15,23,42,0.05)] transition-shadow">
+<div class="aspect-square bg-surface-container-low rounded-md mb-4 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A bright, fresh product shot of a clear glass perfume bottle with a light pink liquid inside, resting on a white surface. Soft shadows, clean high-key lighting, premium minimalist feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCciQLC86-qq1069oeLp6N_HAOnpYSYt4jxTgMcmpsCCoZzyBJSQ-6tSxdajfuVAIVvlW5mXdqzgxMAGKpr7nc6NyHugOHJ_8_F4JxhZsJ3T11KlNnSS9PBisjo81qv3U0iTTyoaufurO3ECcUs_SgZQQxG14v7gmnzS4i7L0PuHbEBqYU29TUtZQObLvG-wgT61BtUtEC-m_8hJW7047Rom4OA0kdPx36yyR4TBbeTC8EqacjL6BpxUKLJ665hCPbIj3NLhfIF38Q"/>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">Perfume</div>
+<h3 class="font-body-md text-body-md font-medium text-on-surface mb-2">Brisa Primaveral</h3>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">$95.00</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface border border-outline-variant rounded-lg p-md hover:shadow-[0_4px_12px_rgba(15,23,42,0.05)] transition-shadow hidden sm:block">
+<div class="aspect-square bg-surface-container-low rounded-md mb-4 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A detailed product shot of a geometric, modern perfume bottle with frosted glass. Set against a pure white background with subtle studio lighting. Elegant and premium e-commerce style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDusS_S1cdAFCEK04MfuEvWANDO7XH1DTQLxnU-mv9TThkKVk3VS42vP5qSUum9lV-KEUs0QDRHeVauG9qqCX-Re4NyzIEJaFIcu2gVFteYKkAY7baJdjZMsWfpE3dmyQI_S11Xv3YRD1m8B83cQfJwICdnKvHj89EVBYJzVK5pGdWzx0oFHSHl0D25sFHvtB3bUIz23HPl6nKtvRpg_aWuJF8JX26UpCN30xxtX5OeVWN0X_cDN1WSx4E-KMdcPIgOlZQCxw9Etes"/>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">Perfume</div>
+<h3 class="font-body-md text-body-md font-medium text-on-surface mb-2">Esencia Minimal</h3>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">$110.00</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-primary-container border-t border-outline-variant w-full rounded-none">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg px-4 md:px-lg py-xl max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed mb-4">TodoRota</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 TodoRota. All rights reserved.</p>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-md text-label-md font-bold text-on-surface dark:text-on-primary-container mb-4">Categorías</h4>
+<ul class="flex flex-col gap-2">
+<li><a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">Appliances</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">Clothing</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">Perfume</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-md text-label-md font-bold text-on-surface dark:text-on-primary-container mb-4">Empresa</h4>
+<ul class="flex flex-col gap-2">
+<li><a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">About Us</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-md text-label-md font-bold text-on-surface dark:text-on-primary-container mb-4">Soporte</h4>
+<ul class="flex flex-col gap-2">
+<li><a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-2 transition-colors" href="#">Shipping Info</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body></html>

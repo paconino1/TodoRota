@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TodoRota - Plantilla de Correo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#d3e4fe",
+                        "on-tertiary-container": "#98805d",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-primary-container": "#7c839b",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c6c6cd",
+                        "inverse-surface": "#213145",
+                        "tertiary-container": "#271901",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "background": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-tint": "#565e74",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-secondary-container": "#00714d",
+                        "on-tertiary-fixed": "#271901",
+                        "on-surface-variant": "#45464d",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary": "#006c49",
+                        "tertiary": "#000000",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-primary": "#bec6e0",
+                        "primary-fixed": "#dae2fd",
+                        "primary-container": "#131b2e",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-dim": "#cbdbf5",
+                        "outline": "#76777d",
+                        "surface": "#f8f9ff",
+                        "primary": "#000000",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#6cf8bb",
+                        "on-background": "#0b1c30",
+                        "on-primary-fixed-variant": "#3f465c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xl": "2rem",
+                        "container-max": "1280px",
+                        "2xl": "3rem",
+                        "sm": "0.5rem",
+                        "gutter": "1rem",
+                        "md": "1rem",
+                        "xs": "0.25rem",
+                        "lg": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen py-2xl px-md">
+<!-- Top Navigation Anchor (Simulated for Web View) -->
+<header class="bg-surface fixed top-0 w-full z-50 border-b border-outline-variant flat no shadows">
+<div class="flex justify-between items-center h-16 px-4 md:px-lg max-w-container-max mx-auto">
+<div class="text-headline-md font-headline-md font-bold text-primary">
+                TodoRota
+            </div>
+<div class="flex items-center space-x-md">
+<span class="material-symbols-outlined text-primary hover:text-secondary transition-colors duration-200 cursor-pointer">shopping_cart</span>
+</div>
+</div>
+</header>
+<!-- Email Container -->
+<main class="max-w-2xl mx-auto mt-24 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-sm">
+<!-- Email Header -->
+<div class="bg-primary-container px-xl py-lg text-center border-b border-outline-variant">
+<h1 class="text-headline-md font-headline-md text-on-primary-fixed font-bold tracking-tight">TodoRota</h1>
+</div>
+<!-- Email Body -->
+<div class="p-xl space-y-xl">
+<!-- Greeting -->
+<div class="space-y-sm">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Confirmación de Pedido</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                    Hola Alex,<br/><br/>
+                    Gracias por su compra reciente en TodoRota. Nos complace confirmar que su pedido #TR-84920 ha sido recibido y se está procesando actualmente.
+                </p>
+</div>
+<!-- Order Table -->
+<div class="border border-outline-variant rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low text-label-sm font-label-sm text-on-surface-variant uppercase">
+<tr>
+<th class="px-md py-sm border-b border-outline-variant">Artículos</th>
+<th class="px-md py-sm border-b border-outline-variant text-right">Cant.</th>
+<th class="px-md py-sm border-b border-outline-variant text-right">Precio</th>
+</tr>
+</thead>
+<tbody class="text-body-md font-body-md divide-y divide-outline-variant">
+<tr>
+<td class="px-md py-sm">Premium Coffee Beans - 1kg</td>
+<td class="px-md py-sm text-right">2</td>
+<td class="px-md py-sm text-right">$45.00</td>
+</tr>
+<tr>
+<td class="px-md py-sm">Ceramic Pour-Over Dripper</td>
+<td class="px-md py-sm text-right">1</td>
+<td class="px-md py-sm text-right">$28.50</td>
+</tr>
+<tr class="bg-surface-container-low font-medium">
+<td class="px-md py-sm text-right text-on-surface" colspan="2">Total</td>
+<td class="px-md py-sm text-right text-on-surface">$118.50</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- CTA -->
+<div class="text-center pt-md">
+<a class="inline-block bg-[#10b981] hover:bg-[#059669] text-white font-label-md text-label-md py-sm px-xl rounded transition-colors duration-200" href="#">
+                    Ver detalles del pedido
+                </a>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant text-sm mt-md">
+                Si tiene alguna pregunta o inquietud sobre su pedido, no dude en comunicarse con nuestro equipo de soporte.
+            </p>
+</div>
+<!-- Email Footer -->
+<div class="bg-surface-container-low px-xl py-lg border-t border-outline-variant text-center">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-md">
+                © 2024 TodoRota. Todos los derechos reservados.<br/>
+                123 Commerce St, Suite 400, Business City, BC 12345
+            </p>
+<div class="flex justify-center space-x-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors duration-200 text-label-sm font-label-sm" href="#">Política de Privacidad</a>
+<span class="text-outline-variant">•</span>
+<a class="hover:text-primary transition-colors duration-200 text-label-sm font-label-sm" href="#">Soporte</a>
+<span class="text-outline-variant">•</span>
+<a class="hover:text-primary transition-colors duration-200 text-label-sm font-label-sm" href="#">Darse de baja</a>
+</div>
+</div>
+</main>
+<!-- Footer Anchor (Simulated for Web View) -->
+<footer class="mt-2xl w-full rounded-none bg-surface-container-low border-t border-outline-variant flat no shadows">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg px-4 md:px-lg py-xl max-w-container-max mx-auto">
+<div>
+<div class="text-headline-sm font-headline-sm font-bold text-primary mb-md">TodoRota</div>
+<p class="text-body-md font-body-md text-on-surface-variant">© 2024 TodoRota. Todos los derechos reservados.</p>
+</div>
+<div>
+<h3 class="text-label-md font-label-md text-on-surface font-semibold mb-sm">Categorías</h3>
+<ul class="space-y-xs text-body-md font-body-md">
+<li><a class="text-on-surface-variant hover:text-primary underline decoration-2" href="#">Electrodomésticos</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline decoration-2" href="#">Ropa</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline decoration-2" href="#">Perfume</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-label-md font-label-md text-on-surface font-semibold mb-sm">Empresa</h3>
+<ul class="space-y-xs text-body-md font-body-md">
+<li><a class="text-on-surface-variant hover:text-primary underline decoration-2" href="#">Sobre nosotros</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline decoration-2" href="#">Contacto</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-label-md font-label-md text-on-surface font-semibold mb-sm">Legal</h3>
+<ul class="space-y-xs text-body-md font-body-md">
+<li><a class="text-on-surface-variant hover:text-primary underline decoration-2" href="#">Política de Privacidad</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline decoration-2" href="#">Información de Envío</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body></html>

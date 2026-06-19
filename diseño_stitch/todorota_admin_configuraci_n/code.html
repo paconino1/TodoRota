@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configuración de la Tienda - TodoRota Admin</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#0b1c30",
+                        "background": "#f8f9ff",
+                        "inverse-primary": "#bec6e0",
+                        "secondary-fixed": "#6ffbbe",
+                        "secondary-container": "#6cf8bb",
+                        "primary": "#000000",
+                        "on-primary-fixed": "#131b2e",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary-fixed": "#002113",
+                        "secondary-fixed-dim": "#4edea3",
+                        "outline-variant": "#c6c6cd",
+                        "primary-container": "#131b2e",
+                        "surface-container-high": "#dce9ff",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-variant": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-surface-variant": "#45464d",
+                        "on-primary-container": "#7c839b",
+                        "on-tertiary-fixed": "#271901",
+                        "on-background": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "secondary": "#006c49",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-container": "#98805d",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#fcdeb5",
+                        "tertiary": "#000000",
+                        "surface": "#f8f9ff",
+                        "tertiary-container": "#271901",
+                        "primary-fixed": "#dae2fd",
+                        "surface-bright": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#cbdbf5",
+                        "outline": "#76777d",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#00714d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "2rem",
+                        "base": "4px",
+                        "lg": "1.5rem",
+                        "gutter": "1rem",
+                        "md": "1rem",
+                        "2xl": "3rem",
+                        "xs": "0.25rem",
+                        "sm": "0.5rem",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col h-full py-6 px-4 z-20">
+<!-- Brand / Header -->
+<div class="flex items-center gap-4 px-2 mb-8">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="storefront" style="font-variation-settings: 'FILL' 1;">storefront</span>
+</div>
+<div>
+<h2 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">TodoRota</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Tienda Local</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex flex-col gap-2 flex-grow">
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-on-primary-container/10 transition-colors rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-on-primary-container/10 transition-colors rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Productos</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-on-primary-container/10 transition-colors rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span>Pedidos</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-on-primary-container/10 transition-colors rounded-lg font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Clientes</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-lg font-bold font-body-md text-body-md opacity-90 transition-all duration-200 shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Configuración</span>
+</a>
+</nav>
+<!-- CTA -->
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<button class="w-full py-2 bg-surface text-primary border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="open_in_new">open_in_new</span>
+                Ver Tienda
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col ml-64 w-full">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-8 py-4 z-10">
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary">TodoRota Admin</h1>
+<div class="flex items-center gap-4">
+<!-- Search -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-full text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64" placeholder="Buscar..." type="text"/>
+</div>
+<!-- Actions -->
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-high scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-high scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="account_circle" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Page Content Canvas -->
+<main class="flex-1 p-6 md:p-8 overflow-y-auto w-full max-w-container-max mx-auto">
+<div class="mb-8">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Configuración</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Gestiona la información de tu negocio, logística y preferencias globales.</p>
+</div>
+<!-- Settings Grid (Bento Style) -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6 pb-12">
+<!-- 1. Perfil de la Tienda -->
+<section class="bg-surface border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-6">
+<header class="flex items-center gap-3 border-b border-outline-variant pb-4">
+<span class="material-symbols-outlined text-primary" data-icon="store">store</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Perfil de la Tienda</h3>
+</header>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Nombre del Negocio</label>
+<input class="w-full border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md bg-surface-lowest focus:border-primary focus:ring-2 focus:ring-primary/10 transition-shadow" type="text" value="TodoRota"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Correo de Contacto</label>
+<input class="w-full border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md bg-surface-lowest focus:border-primary focus:ring-2 focus:ring-primary/10 transition-shadow" type="email" value="contacto@todorota.es"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Teléfono Público</label>
+<input class="w-full border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md bg-surface-lowest focus:border-primary focus:ring-2 focus:ring-primary/10 transition-shadow" type="tel" value="+34 600 000 000"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Dirección Física</label>
+<textarea class="w-full border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md bg-surface-lowest focus:border-primary focus:ring-2 focus:ring-primary/10 transition-shadow resize-none" rows="2">Calle Principal 123, 11520 Rota, Cádiz</textarea>
+</div>
+</div>
+<div class="mt-auto pt-4 flex justify-end">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md text-label-md hover:bg-primary/90 transition-colors shadow-sm">
+                            Guardar Perfil
+                        </button>
+</div>
+</section>
+<!-- 2. Logística de Envío -->
+<section class="bg-surface border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-6">
+<header class="flex items-center gap-3 border-b border-outline-variant pb-4">
+<span class="material-symbols-outlined text-primary" data-icon="local_shipping">local_shipping</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Logística de Envío</h3>
+</header>
+<div class="flex flex-col gap-5">
+<!-- Toggle Delivery -->
+<div class="flex items-center justify-between bg-surface-container-low p-4 rounded-lg border border-outline-variant">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Entrega Local en Rota</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Habilitar envíos dentro del municipio.</p>
+</div>
+<!-- Simple custom toggle switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Costo Base de Envío (€)</label>
+<input class="w-full border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md bg-surface-lowest focus:border-primary focus:ring-2 focus:ring-primary/10" step="0.50" type="number" value="2.50"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Envío Gratis a partir de (€)</label>
+<input class="w-full border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md bg-surface-lowest focus:border-primary focus:ring-2 focus:ring-primary/10" step="1" type="number" value="30.00"/>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 flex justify-end">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md text-label-md hover:bg-primary/90 transition-colors shadow-sm">
+                            Guardar Logística
+                        </button>
+</div>
+</section>
+<!-- 3. Métodos de Pago -->
+<section class="bg-surface border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-6">
+<header class="flex items-center gap-3 border-b border-outline-variant pb-4">
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Métodos de Pago</h3>
+</header>
+<div class="flex flex-col gap-5">
+<p class="font-body-md text-body-md text-on-surface-variant">Configura instrucciones para pagos manuales.</p>
+<!-- Bizum -->
+<div class="border border-outline-variant rounded-lg p-4 bg-surface-lowest">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="smartphone">smartphone</span>
+<h4 class="font-label-md text-label-md text-on-surface">Pago por Bizum</h4>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<textarea class="w-full border border-outline-variant rounded-md px-3 py-2 font-body-md text-body-md bg-background focus:border-primary focus:ring-1 focus:ring-primary/10 resize-none text-sm" placeholder="Instrucciones (ej. Envía el importe al +34...)" rows="2">Realiza el pago al número 600000000 indicando el número de pedido.</textarea>
+</div>
+<!-- Contrareembolso -->
+<div class="border border-outline-variant rounded-lg p-4 bg-surface-lowest">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="local_mall">local_mall</span>
+<h4 class="font-label-md text-label-md text-on-surface">Contrareembolso</h4>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<textarea class="w-full border border-outline-variant rounded-md px-3 py-2 font-body-md text-body-md bg-background focus:border-primary focus:ring-1 focus:ring-primary/10 resize-none text-sm" placeholder="Instrucciones para la entrega..." rows="2">El pago se realizará en efectivo al momento de recibir el pedido.</textarea>
+</div>
+</div>
+<div class="mt-auto pt-4 flex justify-end">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md text-label-md hover:bg-primary/90 transition-colors shadow-sm">
+                            Guardar Pagos
+                        </button>
+</div>
+</section>
+<div class="flex flex-col gap-6">
+<!-- 4. Preferencias Generales -->
+<section class="bg-surface border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-6">
+<header class="flex items-center gap-3 border-b border-outline-variant pb-4">
+<span class="material-symbols-outlined text-primary" data-icon="language">language</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Preferencias Generales</h3>
+</header>
+<div class="flex flex-col gap-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Idioma</label>
+<select class="w-full border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md bg-surface-lowest focus:border-primary focus:ring-2 focus:ring-primary/10">
+<option selected="" value="es">Español</option>
+<option value="en">English</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Moneda</label>
+<select class="w-full border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md bg-surface-lowest focus:border-primary focus:ring-2 focus:ring-primary/10 bg-gray-50 text-gray-500" disabled="">
+<option selected="" value="EUR">EUR (€)</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Zona Horaria</label>
+<select class="w-full border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md bg-surface-lowest focus:border-primary focus:ring-2 focus:ring-primary/10">
+<option selected="" value="Europe/Madrid">Europe/Madrid (CET/CEST)</option>
+<option value="Atlantic/Canary">Atlantic/Canary (WET/WEST)</option>
+</select>
+</div>
+</div>
+<div class="mt-auto pt-4 flex justify-end">
+<button class="bg-surface text-primary border border-outline-variant px-6 py-2.5 rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-colors">
+                                Guardar Preferencias
+                            </button>
+</div>
+</section>
+<!-- 5. Seguridad -->
+<section class="bg-surface border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-6">
+<header class="flex items-center gap-3 border-b border-outline-variant pb-4">
+<span class="material-symbols-outlined text-error" data-icon="lock">lock</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Seguridad de la Cuenta</h3>
+</header>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Contraseña Actual</label>
+<input class="w-full border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md bg-surface-lowest focus:border-primary focus:ring-2 focus:ring-primary/10" placeholder="••••••••" type="password"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Nueva Contraseña</label>
+<input class="w-full border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md bg-surface-lowest focus:border-primary focus:ring-2 focus:ring-primary/10" placeholder="Mínimo 8 caracteres" type="password"/>
+</div>
+</div>
+<div class="mt-auto pt-4 flex justify-end">
+<button class="bg-surface text-error border border-error/30 px-6 py-2.5 rounded-lg font-label-md text-label-md hover:bg-error-container transition-colors">
+                                Actualizar Contraseña
+                            </button>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</body></html>

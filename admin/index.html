@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | TodoRota</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: var(--surface-container-low);
+            border-right: 1px solid var(--outline-variant);
+            padding: var(--spacing-xl) var(--spacing-md);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: var(--spacing-2xl) var(--spacing-xl);
+            background-color: var(--background);
+        }
+        .nav-item {
+            padding: var(--spacing-sm) var(--spacing-md);
+            margin-bottom: var(--spacing-xs);
+            border-radius: 0.4rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--on-surface-variant);
+            font-weight: 500;
+        }
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--surface-container-highest);
+            color: var(--primary);
+        }
+        .table-container {
+            overflow-x: auto;
+            background: var(--surface-container-lowest);
+            border: 1px solid var(--outline-variant);
+            border-radius: 0.8rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: var(--spacing-md);
+            text-align: left;
+            border-bottom: 1px solid var(--outline-variant);
+        }
+        th {
+            background-color: var(--surface-container-low);
+            font-weight: 600;
+            color: var(--on-surface);
+            font-size: 1.4rem;
+        }
+        td {
+            font-size: 1.4rem;
+            color: var(--on-surface-variant);
+        }
+        .status-badge {
+            padding: 0.2rem 0.8rem;
+            border-radius: 999px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-pendiente { background-color: var(--tertiary-fixed); color: var(--on-tertiary-fixed); }
+        .status-pagado { background-color: var(--primary-fixed); color: var(--on-primary-fixed); }
+        .status-entregado { background-color: var(--secondary-container); color: var(--on-secondary-container); }
+    </style>
+</head>
+<body class="bg-background">
+
+    <!-- Login overlay (simplificado para el mock) -->
+    <div id="login-overlay" style="position: fixed; inset: 0; background: var(--surface-container-lowest); z-index: 100; display: flex; align-items: center; justify-content: center;">
+        <div class="card p-xl" style="width: 100%; max-width: 400px; padding: 3.2rem;">
+            <div class="text-center mb-lg">
+                <h1 class="text-display-lg text-primary">TodoRota Admin</h1>
+                <p class="text-body-md text-on-surface-variant">Inicia sesión (admin@todorota.com / admin123)</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" id="email" name="email" class="form-input" value="admin@todorota.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" class="form-input" value="admin123" required>
+                </div>
+                <button type="submit" class="btn-primary w-full mt-sm py-md">Ingresar</button>
+            </form>
+            <div id="login-error" class="text-error mt-sm text-center font-medium" style="display: none;"></div>
+        </div>
+    </div>
+
+    <div class="admin-layout" style="display: none;" id="dashboard-layout">
+        <aside class="sidebar">
+            <div class="text-headline-md text-primary mb-xl pl-md">Admin Panel</div>
+            <nav>
+                <div class="nav-item active" onclick="switchTab('productos')" id="nav-productos">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    Productos
+                </div>
+                <div class="nav-item" onclick="switchTab('pedidos')" id="nav-pedidos">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    Pedidos
+                </div>
+                <div class="nav-item mt-xl" onclick="logout()">
+                    <span class="material-symbols-outlined">logout</span>
+                    Cerrar Sesión
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <!-- Sección Productos -->
+            <section id="sec-productos">
+                <div class="flex justify-between items-center mb-lg">
+                    <h2 class="text-headline-md text-on-surface">Gestión de Productos</h2>
+                    <button class="btn-primary flex items-center gap-xs" onclick="openProductModal()">
+                        <span class="material-symbols-outlined">add</span> Nuevo Producto
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Imagen</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-tbody">
+                            <!-- Inyectado por JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sección Pedidos -->
+            <section id="sec-pedidos" style="display: none;">
+                <div class="flex justify-between items-center mb-lg">
+                    <h2 class="text-headline-md text-on-surface">Gestión de Pedidos</h2>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Pedido</th>
+                                <th>Cliente</th>
+                                <th>Total</th>
+                                <th>Pago</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-tbody">
+                            <!-- Inyectado por JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Formulario Producto -->
+    <div id="product-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; align-items: center; justify-content: center;">
+        <div class="card p-xl" style="width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;">
+            <div class="flex justify-between items-center mb-md border-b pb-sm border-outline-variant">
+                <h2 class="text-headline-sm" id="modal-title">Nuevo Producto</h2>
+                <button class="btn-icon" onclick="closeProductModal()"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <form id="product-form">
+                <input type="hidden" id="prod-id" name="id">
+                <div class="form-group">
+                    <label class="form-label" for="prod-title">Título</label>
+                    <input type="text" id="prod-title" name="title" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="prod-desc">Descripción</label>
+                    <textarea id="prod-desc" name="description" class="form-input" required rows="3"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm-grid-cols-2 gap-md">
+                    <div class="form-group">
+                        <label class="form-label" for="prod-price">Precio ($)</label>
+                        <input type="number" id="prod-price" name="price" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="prod-stock">Stock</label>
+                        <input type="number" id="prod-stock" name="stock" class="form-input" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="prod-category">Categoría</label>
+                    <select id="prod-category" name="category" class="form-select" required>
+                        <option value="Electrodomésticos">Electrodomésticos</option>
+                        <option value="Ropa">Ropa</option>
+                        <option value="Perfumería">Perfumería</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="prod-img">URL de Imagen</label>
+                    <input type="url" id="prod-img" name="image_url" class="form-input" required>
+                </div>
+                <button type="submit" class="btn-primary w-full mt-md py-md">Guardar Producto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cargar Scripts -->
+    <script src="../assets/js/supabase.js"></script>
+    <script>
+        // Funciones de Login y Navegación
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errDiv = document.getElementById('login-error');
+            
+            const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+            if (error) {
+                errDiv.textContent = error.message;
+                errDiv.style.display = 'block';
+            } else {
+                document.getElementById('login-overlay').style.display = 'none';
+                document.getElementById('dashboard-layout').style.display = 'flex';
+                loadProducts();
+            }
+        });
+
+        function logout() {
+            document.getElementById('login-overlay').style.display = 'flex';
+            document.getElementById('dashboard-layout').style.display = 'none';
+        }
+
+        function switchTab(tabId) {
+            document.getElementById('sec-productos').style.display = tabId === 'productos' ? 'block' : 'none';
+            document.getElementById('sec-pedidos').style.display = tabId === 'pedidos' ? 'block' : 'none';
+            
+            document.getElementById('nav-productos').classList.toggle('active', tabId === 'productos');
+            document.getElementById('nav-pedidos').classList.toggle('active', tabId === 'pedidos');
+
+            if(tabId === 'productos') loadProducts();
+            if(tabId === 'pedidos') loadOrders();
+        }
+
+        // --- Gestión de Productos (CRUD) ---
+        async function loadProducts() {
+            const { data } = await supabase.from('products').select('*');
+            const tbody = document.getElementById('products-tbody');
+            tbody.innerHTML = '';
+            
+            data.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${p.id.substring(0,6)}</td>
+                    <td><img src="${p.image_url}" alt="Img" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;"></td>
+                    <td>${p.title}</td>
+                    <td>${p.category}</td>
+                    <td>$${p.price}</td>
+                    <td>${p.stock}</td>
+                    <td>
+                        <button class="btn-icon text-primary" onclick="editProduct('${p.id}')"><span class="material-symbols-outlined">edit</span></button>
+                        <button class="btn-icon text-error" onclick="deleteProduct('${p.id}')"><span class="material-symbols-outlined">delete</span></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openProductModal(prod = null) {
+            const form = document.getElementById('product-form');
+            if (prod) {
+                document.getElementById('modal-title').textContent = 'Editar Producto';
+                document.getElementById('prod-id').value = prod.id;
+                document.getElementById('prod-title').value = prod.title;
+                document.getElementById('prod-desc').value = prod.description;
+                document.getElementById('prod-price').value = prod.price;
+                document.getElementById('prod-stock').value = prod.stock;
+                document.getElementById('prod-category').value = prod.category;
+                document.getElementById('prod-img').value = prod.image_url;
+            } else {
+                document.getElementById('modal-title').textContent = 'Nuevo Producto';
+                form.reset();
+                document.getElementById('prod-id').value = '';
+            }
+            document.getElementById('product-modal').style.display = 'flex';
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').style.display = 'none';
+        }
+
+        document.getElementById('product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            const id = data.id;
+            delete data.id;
+
+            if (id) {
+                // Update
+                await supabase.from('products').update(data).eq('id', id);
+            } else {
+                // Insert
+                await supabase.from('products').insert([data]);
+            }
+            
+            closeProductModal();
+            loadProducts();
+        });
+
+        async function deleteProduct(id) {
+            await supabase.from('products').delete().eq('id', id);
+            loadProducts();
+        }
+
+        async function editProduct(id) {
+            const { data } = await supabase.from('products').select('*');
+            const prod = data.find(p => p.id === id);
+            if(prod) openProductModal(prod);
+        }
+
+        // --- Gestión de Pedidos ---
+        async function loadOrders() {
+            const { data } = await supabase.from('orders').select('*');
+            const tbody = document.getElementById('orders-tbody');
+            tbody.innerHTML = '';
+            
+            data.forEach(o => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${o.id}</td>
+                    <td>${o.customer_data.fullname} <br> <span class="text-label-sm text-on-surface-variant">${o.customer_data.phone}</span></td>
+                    <td class="font-bold">$${o.total}</td>
+                    <td style="text-transform: capitalize;">${o.payment_method}</td>
+                    <td>
+                        <select onchange="updateOrderStatus('${o.id}', this.value)" class="form-select" style="padding: 0.4rem; font-size: 1.2rem; width: auto;">
+                            <option value="Pendiente" ${o.status==='Pendiente'?'selected':''}>Pendiente</option>
+                            <option value="Pagado" ${o.status==='Pagado'?'selected':''}>Pagado</option>
+                            <option value="Entregado" ${o.status==='Entregado'?'selected':''}>Entregado</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button class="btn-icon" title="Ver detalles" onclick="alert('Funcionalidad de detalle omitida en esta demo.')"><span class="material-symbols-outlined">visibility</span></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function updateOrderStatus(id, newStatus) {
+            await supabase.from('orders').update({ status: newStatus }).eq('id', id);
+            // Mostrar toast o recargar silenciosamente
+        }
+    </script>
+</body>
+</html>
